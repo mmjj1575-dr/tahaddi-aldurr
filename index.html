@@ -520,7 +520,7 @@ function lock(st=''){
  show(`<div class="wrap wel lk"><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><h1>أهلًا وسهلًا!</h1>
  <p>مرحبًا بك في<br><strong style="font-size:30px;color:#ffe08a">تحدي الدر المنثور</strong><br>من أكاديمية الدر المنثور</p>${list?'':TT('happy')}
  ${list?`<section class="panel"><b style="font-size:22px">ثبّت اللعبة لتبدأ</b>${steps}</section>${INAPP?'<button class="btn" id="cp">انسخ الرابط</button>':''}`:'<button class="btn" id="iy">ثبّت اللعبة لتبدأ</button><small>مجانية، وتعمل بدون إنترنت</small>'}
- ${call()}<button class="ln" id="fr">جهازي لا يدعم التثبيت</button></div>`);
+ <button class="ln" id="fr">جهازي لا يدعم التثبيت</button></div>`);
  on('#iy',async()=>{fx('tap');if(!dip)return lock('steps');const e=dip;dip=null;try{e.prompt();const c=await e.userChoice;if(c.outcome=='accepted')installed();else lock(dip?'':'steps')}catch{lock('steps')}});
  on('#cp',async b=>{try{await navigator.clipboard.writeText(APP_URL);b.textContent='تم نسخ الرابط'}catch{b.textContent=APP_URL}});
  on('#fr',()=>{fx('tap');S0.free=1;S0.ins=Date.now();save();welcome()});
