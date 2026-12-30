@@ -111,6 +111,9 @@ fieldset{border:0;margin:0;padding:0}
 .ins img{width:92px;height:92px;border-radius:26px;border:3px solid var(--gold);margin:auto}
 .ins h2{font-size:26px;font-weight:800;line-height:1.35}.ins p{font-size:19px}
 .ins ol{margin:0;padding:0 26px 0 0;text-align:start;font-size:19px;display:grid;gap:6px}
+.wel small{font-size:18px;font-weight:600}.wel .panel{color:var(--ink);width:100%}.wel ol{margin:8px 0 0;padding:0 26px 0 0;text-align:start;font-size:19px;font-weight:600;display:grid;gap:6px}
+.ln{background:none;color:#fff;font-size:16px;text-decoration:underline;min-height:44px;opacity:.9}
+.wel .btn.w{font-size:20px;min-height:58px}
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 .conf i{position:absolute;top:-30px;border-radius:50%;animation:fall 2.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(112vh)}}
@@ -481,10 +484,30 @@ function offer(force){
  const y=d.querySelector('#iy');if(y){y.onclick=async()=>{const e=dip;dip=null;shut();try{e.prompt();const c=await e.userChoice;if(c.outcome=='accepted')fx('win');else{S0.ins=Date.now();save()}}catch{}}}
  d.querySelector('.btn').focus();
 }
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;offer()});
-addEventListener('appinstalled',()=>{dip=null;shut()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if($('.lk')){if($('#iy')||IOS)return;delete S0.inst;save();lock()}else offer()});
+addEventListener('appinstalled',()=>{dip=null;shut();if(locked()){S0.inst=1;save();lock('done')}});
 
+/* على الموبايل: لا لعب قبل التثبيت، واللعب من الأيقونة فقط */
+const PHONE=IOS||/android/i.test(navigator.userAgent),INAPP=/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|BytedanceWebview/i.test(navigator.userAgent);
+const locked=()=>APP_URL&&PHONE&&!solo()&&!S0.free;
+function lock(st=''){
+ if(S0.inst&&!st)st='done';
+ const steps=INAPP?`<ol><li>انسخ الرابط من الزر بالأسفل</li><li>افتح ${IOS?'Safari':'Chrome'} والصق الرابط فيه</li><li>ثبّت اللعبة من هناك</li></ol>`
+ :IOS?'<ol><li>اضغط زر المشاركة: مربع يخرج منه سهم لأعلى</li><li>اختر «إضافة إلى الشاشة الرئيسية»</li><li>اضغط «إضافة»، ثم افتح اللعبة من الأيقونة</li></ol>'
+ :'<ol><li>افتح قائمة المتصفح (⋮)</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</li><li>افتح اللعبة من الأيقونة</li></ol>';
+ const list=st=='steps'||IOS||INAPP;
+ show(`<div class="wrap wel lk"><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><h1>${st=='done'?'اللعبة مثبّتة!':'أهلًا وسهلًا!'}</h1>
+ ${st=='done'?`<p>افتحها من أيقونة <strong style="color:#ffe08a">«تحدي الدر»</strong><br>على شاشة جهازك</p>${TT('happy')}<small>قد تحتاج الأيقونة لحظات حتى تظهر</small><button class="btn w" id="re">لم أجد الأيقونة، ثبّت من جديد</button>`
+ :`<p>مرحبًا بك في<br><strong style="font-size:30px;color:#ffe08a">تحدي الدر المنثور</strong></p>${list?'':TT('happy')}
+ ${list?`<section class="panel"><b style="font-size:22px">ثبّت اللعبة لتبدأ</b>${steps}</section>${INAPP?'<button class="btn" id="cp">انسخ الرابط</button>':''}`:'<button class="btn" id="iy">ثبّت اللعبة لتبدأ</button><small>مجانية، وتعمل بدون إنترنت</small>'}`}
+ <button class="ln" id="fr">جهازي لا يدعم التثبيت</button></div>`);
+ on('#iy',async()=>{fx('tap');if(!dip)return lock('steps');const e=dip;dip=null;try{e.prompt();const c=await e.userChoice;if(c.outcome=='accepted'){S0.inst=1;save();fx('win');lock('done')}else lock(dip?'':'steps')}catch{lock('steps')}});
+ on('#re',()=>{fx('tap');delete S0.inst;save();lock(dip?'':'steps')});
+ on('#cp',async b=>{try{await navigator.clipboard.writeText(APP_URL);b.textContent='تم نسخ الرابط'}catch{b.textContent=APP_URL}});
+ on('#fr',()=>{fx('tap');S0.free=1;S0.ins=Date.now();save();welcome()});
+}
 function welcome(){
+ if(locked())return lock();
  show(`<div class="wrap wel"><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><h1>${S0.name&&S0.age?'أهلًا '+esc(S0.name)+'!':'أهلًا وسهلًا!'}</h1>
  <p>${S0.name&&S0.age?'سعداء بعودتك إلى':'مرحبًا بك في'}<br><strong style="font-size:30px;color:#ffe08a">تحدي الدر المنثور</strong><br>العب، وتعلّم، واجمع اللآلئ</p>
  ${TT('happy')}<button class="btn" id="st">${S0.age?'هيا نكمل':'ابدأ التحدي'}</button></div>`);
@@ -621,7 +644,7 @@ function parents(){
  ${APP_URL?`<section class="panel"><b style="font-size:21px">انشر اللعبة</b><p>أرسلها لأصدقائك ومجموعاتك، فيفتحون الرابط ويثبّتونها.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(INVITE)}">أرسل على واتساب</a><button class="btn w" id="cp">انسخ الرسالة والرابط</button>${solo()?'':'<button class="btn w" id="iz">ثبّت اللعبة على هذا الجهاز</button>'}</section>`:''}
  <section class="panel"><p>اسم الطفل ونتائجه محفوظة على هذا الجهاز فقط، ولا تُرسل إلى أي مكان.</p><button class="btn w" id="rs">ابدأ من جديد</button></section></div>`);
  on('#iz',()=>offer(1));on('#cp',async b=>{try{await navigator.clipboard.writeText(INVITE);b.textContent='تم النسخ'}catch{b.textContent=APP_URL}});
- on('#x',home);let s=0;on('#rs',b=>{if(!s++){b.textContent='اضغط مرة أخرى لمسح النتائج';return}S0={name:'',age:'',snd:S0.snd,ok:{},bad:{},day:''};save();hello()});
+ on('#x',home);let s=0;on('#rs',b=>{if(!s++){b.textContent='اضغط مرة أخرى لمسح النتائج';return}S0={name:'',age:'',snd:S0.snd,ok:{},bad:{},day:'',free:S0.free,inst:S0.inst,ins:S0.ins};save();hello()});
 }
 
 document.getElementById('bub').innerHTML=[...Array(12)].map((_,i)=>{const z=10+i*37%30;return`<i style="width:${z}px;height:${z}px;left:${i*83%100}%;animation-duration:${11+i*5%12}s;animation-delay:-${i*3.1}s"></i>`}).join('');
