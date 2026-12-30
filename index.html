@@ -851,7 +851,7 @@ const show=h=>{clearTimeout(timer);hush();app.innerHTML=h;app.scrollTop=0};
 const on=(s,f)=>app.querySelectorAll(s).forEach(e=>e.addEventListener('click',ev=>f(e,ev)));
 const top=()=>`<header class="top"><b>${S0.name?'أهلًا '+esc(S0.name):'أهلًا بك'}</b><div class="brand"><span>الدر المنثور</span><img src="${LOGO}" alt=""></div></header>`;
 const PHONE_NO='<bdi dir="ltr">+20 10 3147 4232</bdi>';
-const book=()=>`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أريد حجز حلقة تجريبية (من تطبيق تحدي الدر المنثور'+(TR.n?' - لاعب رقم '+TR.n:'')+')')}`;
+const book=()=>`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أريد حجز حلقة تجريبية (من تطبيق تحدي الدر المنثور)')}`;
 const ASK=`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أريد الاستفسار عن أكاديمية الدر المنثور')}`;
 const call=()=>`<a class="call" target="_blank" rel="noopener" href="${ASK}">${ic('chat')}<span>للتواصل واتساب: ${PHONE_NO}</span></a>`;
 const bookBtn=t=>`<a class="btn wa" data-book target="_blank" rel="noopener" href="${book()}">${ic('chat')}${t}</a>`;
