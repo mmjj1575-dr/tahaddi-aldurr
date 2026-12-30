@@ -463,6 +463,23 @@ const hush=()=>{try{TTS&&TTS.cancel()}catch{}};
 const say=t=>{if(!canSay())return;try{TTS.cancel();const u=new SpeechSynthesisUtterance(t.replace(/ﷺ/g,'صلى الله عليه وسلم'));u.lang='ar-SA';const v=arV()[0];if(v)u.voice=v;u.rate=.85;TTS.speak(u)}catch{}};
 try{TTS&&TTS.getVoices()}catch{}
 
+/* ===== أرقام اللعب للأكاديمية: رقم عشوائي للجهاز، بدون اسم الطفل ===== */
+const API='https://script.google.com/macros/s/AKfycbwKnKNGyF82JDpgd-rN14df7wThiqWZYIic5n6M31UtsUBSrKNjvbPl8MY7KvhuMv9ELw/exec';
+const TK='durr-stats';let TR={id:'',q:0,ev:[],n:0,inst:0},busy=0,ft;
+const TON=/\.github\.io$/.test(location.hostname)||!!window.__stats;
+const tsave=()=>{try{localStorage.setItem(TK,JSON.stringify(TR))}catch{}};
+try{TR={...TR,...JSON.parse(localStorage.getItem(TK)||'{}')}}catch{}
+if(!TR.id){TR.id='p'+[...crypto.getRandomValues(new Uint8Array(19))].map(b=>(b%36).toString(36)).join('');tsave()}
+const track=(t,o={})=>{if(!TON)return;TR.ev.push({q:++TR.q,t,d:IOS?'ios':PHONE?'android':'pc',g:S0.age||'',...o});TR.ev=TR.ev.slice(-150);tsave();clearTimeout(ft);ft=setTimeout(flush,t=='book'?0:400)};
+async function flush(){
+ if(!TON||busy||!TR.ev.length||navigator.onLine===false)return;busy=1;
+ const ev=TR.ev.slice(0,40),last=ev.at(-1).q;let ok=0;
+ try{const a=await(await fetch(API,{method:'POST',body:JSON.stringify({id:TR.id,ev}),keepalive:true})).json();if('n' in a){ok=1;if(a.n)TR.n=a.n;TR.ev=TR.ev.filter(e=>e.q>last);tsave()}}catch{}
+ busy=0;if(ok&&TR.ev.length)flush();
+}
+addEventListener('online',flush);
+document.addEventListener('click',e=>{const a=e.target.closest?.('[data-book]');if(a){a.href=book();track('book')}});
+
 /* ===== الشاشات ===== */
 const app=document.getElementById('app'),$=s=>app.querySelector(s);
 let timer;
@@ -470,10 +487,10 @@ const show=h=>{clearTimeout(timer);hush();app.innerHTML=h;app.scrollTop=0};
 const on=(s,f)=>app.querySelectorAll(s).forEach(e=>e.addEventListener('click',ev=>f(e,ev)));
 const top=()=>`<header class="top"><b>${S0.name?'أهلًا '+esc(S0.name):'أهلًا بك'}</b><div class="brand"><span>الدر المنثور</span><img src="${LOGO}" alt=""></div></header>`;
 const PHONE_NO='<bdi dir="ltr">+20 10 3147 4232</bdi>';
-const BOOK=`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أريد حجز حلقة تجريبية (من تطبيق تحدي الدر المنثور)')}`;
+const book=()=>`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أريد حجز حلقة تجريبية (من تطبيق تحدي الدر المنثور'+(TR.n?' - لاعب رقم '+TR.n:'')+')')}`;
 const ASK=`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أريد الاستفسار عن أكاديمية الدر المنثور')}`;
 const call=()=>`<a class="call" target="_blank" rel="noopener" href="${ASK}">${ic('chat')}<span>للتواصل واتساب: ${PHONE_NO}</span></a>`;
-const bookBtn=t=>`<a class="btn wa" target="_blank" rel="noopener" href="${BOOK}">${ic('chat')}${t}</a>`;
+const bookBtn=t=>`<a class="btn wa" data-book target="_blank" rel="noopener" href="${book()}">${ic('chat')}${t}</a>`;
 const ya=()=>S0.name?' يا '+esc(S0.name):'';
 const rnd=a=>a[Math.random()*a.length|0];
 const conf=n=>{const d=document.createElement('div');d.className='conf';d.setAttribute('aria-hidden','true');d.innerHTML=[...Array(n)].map((_,i)=>{const z=9+Math.random()*16;return`<i style="width:${z}px;height:${z}px;left:${Math.random()*100}%;animation-delay:${Math.random()*.7}s;background:radial-gradient(circle at 35% 30%,#fff,${['#ffe3a0','#ffb3c1','#a8ecf2','#b9efc4'][i%4]} 60%)"></i>`}).join('');app.append(d);setTimeout(()=>d.remove(),3600)};
@@ -508,7 +525,7 @@ const locked=()=>APP_URL&&PHONE&&!solo()&&!S0.free&&!S0.inst;
 // بعد التثبيت: رسالة قصيرة ثم الانتقال إلى البداية مباشرة
 function installed(){
  if(!$('.lk')||$('.okk'))return;
- S0.inst=Date.now();save();fx('win');
+ S0.inst=Date.now();save();fx('win');if(!TR.inst){TR.inst=1;track('install')}
  show(`<div class="wrap wel lk okk" role="status"><img class="logo" src="${LOGO}" alt=""><h1>تم التثبيت!</h1><p>في المرات القادمة افتحها من أيقونة<br><strong style="color:#ffe08a">«بنك المعلومات»</strong> على شاشتك</p>${TT('happy')}<small>لحظة ونبدأ...</small></div>`);
  conf(30);timer=setTimeout(()=>S0.age?home():hello(),2600);
 }
@@ -543,7 +560,7 @@ function hello(){
  const go=$('#go'),chk=()=>go.disabled=!S0.age;chk();
  $('#nm').addEventListener('input',e=>{S0.name=e.target.value.trim();save()});
  on('.ages button',b=>{S0.age=b.dataset.a;save();app.querySelectorAll('.ages button').forEach(x=>x.setAttribute('aria-pressed',x==b));chk();fx('tap')});
- $('form').addEventListener('submit',e=>{e.preventDefault();if(S0.age){fx('start');home()}});
+ $('form').addEventListener('submit',e=>{e.preventDefault();if(S0.age){fx('start');track('start');home()}});
 }
 
 const COL=['#bfe8d4','#bfe0f5','#ffdfae','#ffd0d0','#e2d4fb','#c6d6fb'];
@@ -620,7 +637,7 @@ function play(list,mode,sec){
   <button class="btn ${good?'':'g'}" id="nx">${i+1<list.length?'السؤال التالي':'اعرف نتيجتك'}</button></div>`;
   $('.wrap').append(f);$('.wrap').style.paddingBottom=f.firstElementChild.offsetHeight+16+'px';
   if(good&&q.id==20)drag(f);
-  on('#nx',()=>{fx('tap');++i<list.length?ask():end(res,mode,sec)});
+  on('#nx',()=>{fx('tap');++i<list.length?ask():end(res,mode,sec,list)});
   $('#nx').focus({preventScroll:true});
  };
  ask();
@@ -636,7 +653,8 @@ function drag(f){
  b.addEventListener('keydown',e=>{if(e.key=='Enter'&&!dn)drop()});
 }
 
-function end(res,mode,sec){
+function end(res,mode,sec,list){
+ track('round',{s:mode=='sec'?sec:'m',c:res.filter(Boolean).length,n:res.length,r:list.map((q,i)=>[q.id,res[i]?1:0])});
  const n=res.filter(Boolean).length,t=res.length,pl=pool(),tot=score(pl);
  let up=0;const need=Math.ceil(t*.8);
  if(mode=='sec'&&t>4&&n>=need&&lvl(sec)<6){up=box('lv')[sec]=lvl(sec)+1;save()}
@@ -658,13 +676,14 @@ function parents(){
  <section class="panel"><b style="font-size:21px">تقدّم ${esc(S0.name||'طفلك')}</b><dl>${ORD.map(i=>{const s=SEC[i],q=pl.filter(x=>x.sec==i);if(!q.length)return'';const n=q.filter(x=>ok.includes(x.id)).length;return`<div><dt>${s.t}</dt><dd>${n?`المستوى ${Math.min(lvl(i),5)}، ${n} صحيحة`:'لم يبدأ بعد'}</dd></div>`}).join('')}</dl></section>
  <section class="panel"><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><p>أكاديمية الدر المنثور لتحفيظ القرآن الكريم والتجويد والآداب الإسلامية، مع معلّم لكل طالب.</p>${bookBtn('احجز حلقة تجريبية')}<p style="text-align:center">واتساب: ${PHONE_NO}</p></section>
  ${APP_URL?`<section class="panel"><b style="font-size:21px">انشر اللعبة</b><p>أرسلها لأصدقائك ومجموعاتك، فيفتحون الرابط ويثبّتونها.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(INVITE)}">أرسل على واتساب</a><button class="btn w" id="cp">انسخ الرسالة والرابط</button>${solo()?'':'<button class="btn w" id="iz">ثبّت اللعبة على هذا الجهاز</button>'}</section>`:''}
- <section class="panel"><p>اسم الطفل ونتائجه محفوظة على هذا الجهاز فقط، ولا تُرسل إلى أي مكان.</p><button class="btn w" id="rs">ابدأ من جديد</button></section></div>`);
+ <section class="panel"><p>الاسم محفوظ على هذا الجهاز فقط، وتصلنا أرقام اللعب بدون أسماء.</p><button class="btn w" id="rs">ابدأ من جديد</button></section></div>`);
  on('#iz',()=>offer(1));on('#cp',async b=>{try{await navigator.clipboard.writeText(INVITE);b.textContent='تم النسخ'}catch{b.textContent=APP_URL}});
  on('#x',home);let s=0;on('#rs',b=>{if(!s++){b.textContent='اضغط مرة أخرى لمسح النتائج';return}S0={name:'',age:'',snd:S0.snd,ok:{},bad:{},day:'',free:S0.free,inst:S0.inst,ins:S0.ins};save();hello()});
 }
 
 document.getElementById('bub').innerHTML=[...Array(12)].map((_,i)=>{const z=10+i*37%30;return`<i style="width:${z}px;height:${z}px;left:${i*83%100}%;animation-duration:${11+i*5%12}s;animation-delay:-${i*3.1}s"></i>`}).join('');
 document.getElementById('floor').innerHTML=Array(9).fill(svg(400,96,L('M36 80q-14-26 0-50M50 82q14-22 2-40M352 80q14-24 2-46','#1f8f6d',8)+L('M84 82V52M84 66l-14-12M84 62l13-14M318 84V56M318 70l13-12M318 66l-12-12','#e8687f',8)+P('M0 72Q100 50 200 72T400 72V96H0Z','#cfa96a')+P('M0 85Q100 73 200 85T400 85V96H0Z','#e3c388')+C(150,80,5,'#fff3d6')+C(262,82,4,'#fff3d6'),'preserveAspectRatio="xMidYMax meet"')).join('');
+if(solo()){if(!TR.inst){TR.inst=1;track('install')}else track('seen')}else track('open');
 welcome();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
