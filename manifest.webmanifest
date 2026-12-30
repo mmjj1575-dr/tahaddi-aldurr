@@ -1,5 +1,5 @@
 {
- "name":"تحدي الدر المنثور","short_name":"تحدي الدر","lang":"ar","dir":"rtl",
+ "name":"بنك المعلومات - الدر المنثور","short_name":"بنك المعلومات","lang":"ar","dir":"rtl",
  "id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait",
  "background_color":"#0C4127","theme_color":"#0b7f96",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
