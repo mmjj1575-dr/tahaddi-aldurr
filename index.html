@@ -487,7 +487,7 @@ const solo=()=>matchMedia('(display-mode: standalone)').matches||navigator.stand
 const shut=()=>document.querySelector('.ins')?.remove();
 function offer(force){
  if(!APP_URL||solo()||document.querySelector('.ins'))return;
- if(!force&&(!(dip||IOS)||Date.now()-(S0.ins||0)<2*864e5||!$('.wel,.cats')))return;
+ if(!force&&(PHONE||!(dip||IOS)||Date.now()-(S0.ins||0)<2*864e5||!$('.wel,.cats')))return;
  const d=document.createElement('div');d.className='ins';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','تثبيت اللعبة');
  d.innerHTML=`<div><img src="${LOGO}" alt=""><h2>${dip?'هل تريد تثبيت اللعبة على جهازك؟':'ثبّت اللعبة على جهازك'}</h2>${dip?'<p>تظهر أيقونتها على الشاشة، وتعمل بدون إنترنت</p>':IOS?'<ol><li>اضغط زر المشاركة: مربع يخرج منه سهم لأعلى</li><li>اختر «إضافة إلى الشاشة الرئيسية»</li><li>اضغط «إضافة»</li></ol>':'<ol><li>افتح قائمة المتصفح (⋮)</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</li></ol>'}
  ${dip?'<button class="btn" id="iy">نعم، ثبّتها</button><button class="btn w" id="in">ليس الآن</button>':'<button class="btn" id="in">حسنًا</button>'}</div>`;
@@ -496,25 +496,32 @@ function offer(force){
  const y=d.querySelector('#iy');if(y){y.onclick=async()=>{const e=dip;dip=null;shut();try{e.prompt();const c=await e.userChoice;if(c.outcome=='accepted')fx('win');else{S0.ins=Date.now();save()}}catch{}}}
  d.querySelector('.btn').focus();
 }
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if($('.lk')){if($('#iy')||IOS)return;delete S0.inst;save();lock()}else offer()});
-addEventListener('appinstalled',()=>{dip=null;shut();if(locked()){S0.inst=1;save();lock('done')}});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!PHONE)return offer();
+ // ظهور هذا الحدث معناه أن التطبيق غير مثبّت (حُذف مثلًا)
+ if(S0.inst&&Date.now()-S0.inst>6e5){delete S0.inst;save()}
+ if(locked()&&$('.wel')&&!$('#iy'))lock()});
+addEventListener('appinstalled',()=>{dip=null;shut();installed()});
 
 /* على الموبايل: لا لعب قبل التثبيت، واللعب من الأيقونة فقط */
 const PHONE=IOS||/android/i.test(navigator.userAgent),INAPP=/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|BytedanceWebview/i.test(navigator.userAgent);
-const locked=()=>APP_URL&&PHONE&&!solo()&&!S0.free;
+const locked=()=>APP_URL&&PHONE&&!solo()&&!S0.free&&!S0.inst;
+// بعد التثبيت: رسالة قصيرة ثم الانتقال إلى البداية مباشرة
+function installed(){
+ if(!$('.lk')||$('.okk'))return;
+ S0.inst=Date.now();save();fx('win');
+ show(`<div class="wrap wel lk okk" role="status"><img class="logo" src="${LOGO}" alt=""><h1>تم التثبيت!</h1><p>في المرات القادمة افتحها من أيقونة<br><strong style="color:#ffe08a">«بنك المعلومات»</strong> على شاشتك</p>${TT('happy')}<small>لحظة ونبدأ...</small></div>`);
+ conf(30);timer=setTimeout(()=>S0.age?home():hello(),2600);
+}
 function lock(st=''){
- if(S0.inst&&!st)st='done';
  const steps=INAPP?`<ol><li>انسخ الرابط من الزر بالأسفل</li><li>افتح ${IOS?'Safari':'Chrome'} والصق الرابط فيه</li><li>ثبّت اللعبة من هناك</li></ol>`
  :IOS?'<ol><li>اضغط زر المشاركة: مربع يخرج منه سهم لأعلى</li><li>اختر «إضافة إلى الشاشة الرئيسية»</li><li>اضغط «إضافة»، ثم افتح اللعبة من الأيقونة</li></ol>'
  :'<ol><li>افتح قائمة المتصفح (⋮)</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</li><li>افتح اللعبة من الأيقونة</li></ol>';
  const list=st=='steps'||IOS||INAPP;
- show(`<div class="wrap wel lk"><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><h1>${st=='done'?'اللعبة مثبّتة!':'أهلًا وسهلًا!'}</h1>
- ${st=='done'?`<p>افتحها من أيقونة <strong style="color:#ffe08a">«بنك المعلومات»</strong><br>على شاشة جهازك</p>${TT('happy')}<small>قد تحتاج الأيقونة لحظات حتى تظهر</small><button class="btn w" id="re">لم أجد الأيقونة، ثبّت من جديد</button>`
- :`<p>مرحبًا بك في<br><strong style="font-size:30px;color:#ffe08a">تحدي الدر المنثور</strong><br>من أكاديمية الدر المنثور</p>${list?'':TT('happy')}
- ${list?`<section class="panel"><b style="font-size:22px">ثبّت اللعبة لتبدأ</b>${steps}</section>${INAPP?'<button class="btn" id="cp">انسخ الرابط</button>':''}`:'<button class="btn" id="iy">ثبّت اللعبة لتبدأ</button><small>مجانية، وتعمل بدون إنترنت</small>'}`}
+ show(`<div class="wrap wel lk"><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><h1>أهلًا وسهلًا!</h1>
+ <p>مرحبًا بك في<br><strong style="font-size:30px;color:#ffe08a">تحدي الدر المنثور</strong><br>من أكاديمية الدر المنثور</p>${list?'':TT('happy')}
+ ${list?`<section class="panel"><b style="font-size:22px">ثبّت اللعبة لتبدأ</b>${steps}</section>${INAPP?'<button class="btn" id="cp">انسخ الرابط</button>':''}`:'<button class="btn" id="iy">ثبّت اللعبة لتبدأ</button><small>مجانية، وتعمل بدون إنترنت</small>'}
  ${call()}<button class="ln" id="fr">جهازي لا يدعم التثبيت</button></div>`);
- on('#iy',async()=>{fx('tap');if(!dip)return lock('steps');const e=dip;dip=null;try{e.prompt();const c=await e.userChoice;if(c.outcome=='accepted'){S0.inst=1;save();fx('win');lock('done')}else lock(dip?'':'steps')}catch{lock('steps')}});
- on('#re',()=>{fx('tap');delete S0.inst;save();lock(dip?'':'steps')});
+ on('#iy',async()=>{fx('tap');if(!dip)return lock('steps');const e=dip;dip=null;try{e.prompt();const c=await e.userChoice;if(c.outcome=='accepted')installed();else lock(dip?'':'steps')}catch{lock('steps')}});
  on('#cp',async b=>{try{await navigator.clipboard.writeText(APP_URL);b.textContent='تم نسخ الرابط'}catch{b.textContent=APP_URL}});
  on('#fr',()=>{fx('tap');S0.free=1;S0.ins=Date.now();save();welcome()});
 }
