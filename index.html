@@ -853,7 +853,6 @@ const top=()=>`<header class="top"><b>${S0.name?'أهلًا '+esc(S0.name):'أه
 const PHONE_NO='<bdi dir="ltr">+20 10 3147 4232</bdi>';
 const book=()=>`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أريد حجز حلقة تجريبية (من تطبيق تحدي الدر المنثور)')}`;
 const ASK=`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أريد الاستفسار عن أكاديمية الدر المنثور')}`;
-const call=()=>`<a class="call" target="_blank" rel="noopener" href="${ASK}">${ic('chat')}<span>للتواصل واتساب: ${PHONE_NO}</span></a>`;
 const bookBtn=t=>`<a class="btn wa" data-book target="_blank" rel="noopener" href="${book()}">${ic('chat')}${t}</a>`;
 const ya=()=>S0.name?' يا '+esc(S0.name):'';
 const rnd=a=>a[Math.random()*a.length|0];
@@ -911,7 +910,7 @@ function welcome(){
  const back=S0.name&&S0.age;
  show(`<div class="wrap wel"><img class="logo" src="${LOGO}" alt=""><div class="ac">أكاديمية الدر المنثور</div><p>لتعليم القرآن الكريم والتجويد والآداب الإسلامية</p>
  ${TT('happy')}<h1 style="font-size:32px">${back?'أهلًا '+esc(S0.name)+'!':'أهلًا وسهلًا!'}<br><span style="color:#ffe08a">تحدي الدر المنثور</span></h1>
- <button class="btn" id="st">${S0.age?'هيا نكمل':'ابدأ التحدي'}</button>${call()}</div>`);
+ <button class="btn" id="st">${S0.age?'هيا نكمل':'ابدأ التحدي'}</button></div>`);
  on('#st',()=>{fx('start');S0.age?home():hello()});setTimeout(offer,900);
 }
 
