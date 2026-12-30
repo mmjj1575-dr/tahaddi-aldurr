@@ -91,14 +91,14 @@ fieldset{border:0;margin:0;padding:0}
 .brand img{width:38px;height:38px;border-radius:13px;display:block}
 .neck{display:flex;align-items:center;gap:12px;margin:0}.neck>div:first-child{flex:1}.neck .tt{width:84px;flex:none}
 .pick{display:flex;align-items:center;gap:10px;margin:18px 0 10px;color:#fff}.pick h2{flex:1;font-size:25px;font-weight:800}
+.hero{display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;margin-bottom:12px}.hero .tt{width:104px;flex:none}.hero b{font-size:27px;font-weight:800;line-height:1.3}
+.acts{margin-top:20px}
 .cats{display:grid;gap:14px}
-.cat{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px;text-align:start;background:var(--cream);color:var(--ink);border-radius:28px;padding:10px 12px;box-shadow:0 7px 0 #06485c88}
+.cat{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:16px;text-align:start;background:var(--cream);color:var(--ink);border-radius:28px;padding:10px 12px;box-shadow:0 7px 0 #06485c88}
 .cat:active{transform:translateY(5px);box-shadow:0 2px 0 #06485c88}
-.cat>svg{width:104px;height:84px;border-radius:20px;background:var(--c)}
-.cat strong{display:block;font-size:23px;font-weight:800;line-height:1.3}
-.cat span{font-size:18px}
+.cat>svg{width:120px;height:94px;border-radius:20px;background:var(--c)}
+.cat strong{display:block;font-size:26px;font-weight:800;line-height:1.3}
 .pb{height:14px;border-radius:9px;background:#cfe3e0;overflow:hidden;margin-top:4px}.pb i{display:block;height:100%;border-radius:9px;background:var(--ok)}
-.cat.done{background:#fff0c4}
 .wel{text-align:center;color:#fff;gap:16px;justify-content:center;align-items:center}
 .wel .logo{width:172px;height:172px;border-radius:44px;margin:0;animation:pop .7s}
 .wel h1{font-size:44px;line-height:1.2;font-weight:800;text-shadow:0 3px 0 #06485c88;animation:rise .6s .15s both}
@@ -155,7 +155,7 @@ fieldset{border:0;margin:0;padding:0}
 .res{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}.res svg{width:44px}
 .par{gap:14px}.par .panel{display:grid;gap:12px}
 .par h1{font-size:28px;font-weight:800}
-.par dl{margin:0;display:grid;gap:8px}.par dl>div{display:grid;grid-template-columns:minmax(0,1fr) 38% 52px;align-items:center;gap:10px}
+.par dl{margin:0;display:grid;gap:8px}.par dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
 .par dt{font-weight:700}.par dd{margin:0;text-align:end}.par .pb{margin:0}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-height:700px){.logo{width:92px;height:92px}.hi h1{font-size:30px}.wel .logo{width:132px;height:132px}.wel h1{font-size:37px}.duo{height:84px}.ask h2{font-size:22px}.o{font-size:20px}.opts{gap:11px}}
@@ -378,13 +378,15 @@ const COL=['#bfe8d4','#bfe0f5','#ffdfae','#ffd0d0','#e2d4fb','#c6d6fb'];
 // غير المحلول أولًا بترتيب عشوائي، فكل طفل تظهر له أسئلة وترتيب مختلف
 const draw=(l,n=10)=>{const ok=okOf();return mix([...mix(l.filter(q=>!ok.includes(q.id))),...mix(l.filter(q=>ok.includes(q.id)))].slice(0,n))};
 const score=l=>l.filter(q=>okOf().includes(q.id)).length;
+const pearls=n=>n==1?'لؤلؤة واحدة':n==2?'لؤلؤتان':n%100>2&&n%100<11?n+' لآلئ':n+' لؤلؤة';
 function home(){
  const pl=pool(),n=score(pl),bad=pl.filter(q=>badOf().includes(q.id)),today=new Date().toDateString();
  show(`<div class="wrap">${top()}
- <div class="neck"><div><b>جمعت ${n} من ${pl.length} لؤلؤة</b><div class="beads">${pl.map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div></div>${TT(n?'happy':'')}</div>
- <div class="acts"><button class="btn" id="trip">تحدي 10 أسئلة</button><button class="btn w" id="day" ${S0.day==today?'disabled':''}>${S0.day==today?'سؤال اليوم: تم':'سؤال اليوم'}</button>${bad.length?`<button class="btn w full" id="rev">راجع ما أخطأت فيه (${bad.length})</button>`:''}</div>
+ <div class="hero">${TT(n?'happy':'')}<div><b>${n?'معك '+pearls(n):'هيا نجمع اللآلئ'}</b></div></div>
+ <button class="btn" id="trip">ابدأ تحدي 10 أسئلة</button>
  <div class="pick"><h2>اختر التصنيف</h2>${sndBtn()}<button class="ic" id="par" aria-label="صفحة الأهل">${ic('par')}</button><button class="ic" id="back" aria-label="تغيير الاسم أو العمر">${ic('pen')}</button></div>
- <div class="cats">${SEC.map((s,i)=>{const l=pl.filter(q=>q.sec==i);if(!l.length)return'';const d=score(l);return`<button class="cat ${d==l.length?'done':''}" data-s="${i}" style="--c:${COL[i]}">${svg(180,142,P('M12 98Q90 70 168 98V142H12Z','#ffffff66')+G('translate(-9 14) scale(1.1)',s.s))}<div><strong>${s.t}</strong><span>${d==l.length?'أكملته كله، ما شاء الله!':`أجبت ${d} من ${l.length}`}</span><div class="pb"><i style="width:${d/l.length*100}%"></i></div></div></button>`}).join('')}</div></div>`);
+ <div class="cats">${SEC.map((x,i)=>pl.some(q=>q.sec==i)?`<button class="cat" data-s="${i}" style="--c:${COL[i]}">${svg(180,142,P('M12 98Q90 70 168 98V142H12Z','#ffffff66')+G('translate(-9 14) scale(1.1)',x.s))}<strong>${x.t}</strong></button>`:'').join('')}</div>
+ <div class="acts"><button class="btn w" id="day" ${S0.day==today?'disabled':''}>${S0.day==today?'سؤال اليوم: تم':'سؤال اليوم'}</button><button class="btn w" id="rev" ${bad.length?'':'disabled'}>راجع أخطاءك</button></div></div>`);
  bindSnd();on('#back',()=>{fx('tap');hello()});on('#par',()=>{fx('tap');gate()});
  on('.cat',b=>{fx('tap');play(draw(pl.filter(q=>q.sec==b.dataset.s)),'sec',+b.dataset.s)});
  on('#trip',()=>{fx('tap');play(draw(pl),'trip')});
@@ -445,17 +447,16 @@ function drag(f){
 }
 
 function end(res,mode,sec){
- const n=res.filter(Boolean).length,t=res.length,pl=pool(),full=pl.every(q=>okOf().includes(q.id));
- const cert=full||(mode=='trip'&&n>=7);
+ const n=res.filter(Boolean).length,t=res.length,pl=pool(),tot=score(pl);
+ const cert=mode=='trip'&&n>=7;
  const txt=`جمعت ${n} من ${t} في تحدي الدر المنثور! هل تقدر تتحداني؟ ${APP_URL}`.trim();
- const l=mode=='sec'?pl.filter(q=>q.sec==sec):pl,d=score(l);
- fx(n>=t/2?'win':'ok');
+  fx(n>=t/2?'win':'ok');
  show(`<div class="wrap end"><div style="width:150px;margin:auto;margin-block:0">${TT(n?'happy':'')}</div>
- ${cert?`<section class="panel cert"><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><b>أكاديمية الدر المنثور</b><h1>شهادة تفوق</h1><p>تُمنح إلى</p><div class="nm">${esc(S0.name||'بطل اللؤلؤ')}</div><p>${full?`لإكمال عِقد اللؤلؤ كله: ${pl.length} لؤلؤة`:`لجمع ${n} من ${t} لآلئ في تحدي الأسئلة`}</p><p>${new Date().toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}</p></section>`
+ ${cert?`<section class="panel cert"><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><b>أكاديمية الدر المنثور</b><h1>شهادة تفوق</h1><p>تُمنح إلى</p><div class="nm">${esc(S0.name||'بطل اللؤلؤ')}</div><p>لجمع ${n} من ${t} لآلئ في تحدي الأسئلة</p><p>${new Date().toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}</p></section>`
  :`<section class="panel"><h1>${n==t?'ما شاء الله'+ya()+'، كلها صحيحة!':n>=t/2?'أحسنت'+ya()+'!':'بداية طيبة'+ya()+'، والمرة القادمة أفضل'}</h1><p style="font-size:26px;font-weight:800">أجبت ${n} من ${t}</p><div class="res">${res.map(x=>shell(x?'ok':'no')).join('')}</div></section>`}
- <section class="panel"><b>${mode=='sec'?'تقدّمك في '+SEC[sec].t:'مجموع لآلئك'}: ${d} من ${l.length}</b><div class="pb"><i style="width:${d/l.length*100}%"></i></div></section>
- <button class="btn" id="m">إلى التصنيفات</button><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">تحدَّ صديقك على واتساب</a></div>`);
- on('#m',()=>{fx('tap');home()});if(n>=t/2)conf(cert?60:36);
+ <section class="panel"><b style="font-size:22px">مجموع ما معك: ${pearls(tot)}</b></section>
+ <button class="btn" id="m">${mode=='sec'?'اختر تصنيفًا آخر':'إلى التصنيفات'}</button>${mode=='sec'?'<button class="btn g" id="ag">جولة جديدة في نفس التصنيف</button>':''}<a class="btn w" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">تحدَّ صديقك على واتساب</a></div>`);
+ on('#m',()=>{fx('tap');home()});on('#ag',()=>{fx('tap');play(draw(pl.filter(q=>q.sec==sec)),'sec',sec)});if(n>=t/2)conf(cert?60:36);
 }
 
 function gate(){
@@ -466,7 +467,7 @@ function gate(){
 function parents(){
  const pl=pool(),ok=okOf();
  show(`<div class="wrap par"><div class="bar"><button class="ic" id="x" aria-label="العودة إلى التصنيفات">${ic('x')}</button><h1 style="color:#fff">صفحة الأهل</h1></div>
- <section class="panel"><b style="font-size:21px">تقدّم ${esc(S0.name||'طفلك')}</b><dl>${SEC.map((s,i)=>{const q=pl.filter(x=>x.sec==i);if(!q.length)return'';const n=q.filter(x=>ok.includes(x.id)).length;return`<div><dt>${s.t}</dt><div class="pb"><i style="width:${n/q.length*100}%"></i></div><dd><bdi dir="ltr">${n}/${q.length}</bdi></dd></div>`}).join('')}</dl></section>
+ <section class="panel"><b style="font-size:21px">تقدّم ${esc(S0.name||'طفلك')}</b><dl>${SEC.map((s,i)=>{const q=pl.filter(x=>x.sec==i);if(!q.length)return'';const n=q.filter(x=>ok.includes(x.id)).length;return`<div><dt>${s.t}</dt><dd>${n?n+' صحيحة':'لم يبدأ بعد'}</dd></div>`}).join('')}</dl></section>
  <section class="panel"><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><p>أكاديمية الدر المنثور لتحفيظ القرآن الكريم والتجويد والآداب الإسلامية، مع معلّم لكل طالب.</p><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أريد حجز حلقة تجريبية')}">احجز حلقة تجريبية</a><p style="text-align:center">واتساب: <bdi dir="ltr">+20 10 3147 4232</bdi></p></section>
  ${APP_URL?`<section class="panel"><b style="font-size:21px">انشر اللعبة</b><p>أرسلها لأصدقائك ومجموعاتك، فيفتحون الرابط ويثبّتونها.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(INVITE)}">أرسل على واتساب</a><button class="btn w" id="cp">انسخ الرسالة والرابط</button>${solo()?'':'<button class="btn w" id="iz">ثبّت اللعبة على هذا الجهاز</button>'}</section>`:''}
  <section class="panel"><p>اسم الطفل ونتائجه محفوظة على هذا الجهاز فقط، ولا تُرسل إلى أي مكان.</p><button class="btn w" id="rs">ابدأ من جديد</button></section></div>`);
