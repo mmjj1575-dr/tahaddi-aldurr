@@ -164,6 +164,8 @@ fieldset{border:0;margin:0;padding:0}
 .cert .logo{width:84px;height:84px;border-width:0;border-radius:22px;box-shadow:none}
 .cert .nm{font-size:34px;font-weight:800;color:#a4560a;line-height:1.3;overflow-wrap:anywhere}
 .res{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}.res svg{width:44px}
+.wel .kb,.ins .kb{display:inline-block;margin:0;width:27px;flex:none;height:27px;vertical-align:-7px}
+.dev{color:#fff;background:#06384ad9;border-radius:14px;padding:4px 12px;justify-self:center;align-self:center;font-size:14px;font-weight:600;text-align:center;margin:2px 0 6px}
 .par{gap:14px}.par .panel{display:grid;gap:12px}
 .par h1{font-size:28px;font-weight:800}
 .par dl{margin:0;display:grid;gap:8px}.par dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
@@ -865,11 +867,14 @@ let dip=null;
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
 const solo=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const shut=()=>document.querySelector('.ins')?.remove();
+// آيفون: زر المشاركة ظاهر في القديم، وداخل قائمة ≡ (iOS 27) أو ⋯ (iOS 26) بجانب العنوان في الجديد
+const kb=p=>`<svg class="kb" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="7" fill="#0C4127"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
+const IOSTEPS=`<li>اضغط ${kb('<path d="M6 8h12M6 12h12M6 16h7"/>')} أو ${kb('<path d="M7 12h.01M12 12h.01M17 12h.01" stroke-width="3"/>')} بجانب عنوان الموقع، ثم «مشاركة» ${kb('<path d="M9 10H7v9h10v-9h-2M12 14V4M9 7l3-3 3 3"/>')}<br><span style="font-size:16px">إن كان زر المشاركة ظاهرًا فاضغطه مباشرة</span></li><li>اختر «إضافة إلى الشاشة الرئيسية»<br><span style="font-size:16px">إن لم تجدها فاضغط «عرض المزيد»</span></li>`;
 function offer(force){
  if(!APP_URL||solo()||document.querySelector('.ins'))return;
  if(!force&&(PHONE||!(dip||IOS)||Date.now()-(S0.ins||0)<2*864e5||!$('.wel,.cats')))return;
  const d=document.createElement('div');d.className='ins';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','تثبيت اللعبة');
- d.innerHTML=`<div><img src="${LOGO}" alt=""><h2>${dip?'هل تريد تثبيت اللعبة على جهازك؟':'ثبّت اللعبة على جهازك'}</h2>${dip?'<p>تظهر أيقونتها على الشاشة، وتعمل بدون إنترنت</p>':IOS?'<ol><li>اضغط زر المشاركة: مربع يخرج منه سهم لأعلى</li><li>اختر «إضافة إلى الشاشة الرئيسية»</li><li>اضغط «إضافة»</li></ol>':'<ol><li>افتح قائمة المتصفح (⋮)</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</li></ol>'}
+ d.innerHTML=`<div><img src="${LOGO}" alt=""><h2>${dip?'هل تريد تثبيت اللعبة على جهازك؟':'ثبّت اللعبة على جهازك'}</h2>${dip?'<p>تظهر أيقونتها على الشاشة، وتعمل بدون إنترنت</p>':IOS?`<ol>${IOSTEPS}<li>اضغط «إضافة»</li></ol>`:'<ol><li>افتح قائمة المتصفح (⋮)</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</li></ol>'}
  ${dip?'<button class="btn" id="iy">نعم، ثبّتها</button><button class="btn w" id="in">ليس الآن</button>':'<button class="btn" id="in">حسنًا</button>'}</div>`;
  document.body.append(d);
  d.querySelector('#in').onclick=()=>{fx('tap');S0.ins=Date.now();save();shut()};
@@ -894,7 +899,7 @@ function installed(){
 }
 function lock(st=''){
  const steps=INAPP?`<ol><li>انسخ الرابط من الزر بالأسفل</li><li>افتح ${IOS?'Safari':'Chrome'} والصق الرابط فيه</li><li>ثبّت اللعبة من هناك</li></ol>`
- :IOS?'<ol><li>اضغط زر المشاركة: مربع يخرج منه سهم لأعلى</li><li>اختر «إضافة إلى الشاشة الرئيسية»</li><li>اضغط «إضافة»، ثم افتح اللعبة من الأيقونة</li></ol>'
+ :IOS?`<ol>${IOSTEPS}<li>اضغط «إضافة»، ثم افتح اللعبة من الأيقونة</li></ol>`
  :'<ol><li>افتح قائمة المتصفح (⋮)</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</li><li>افتح اللعبة من الأيقونة</li></ol>';
  const list=st=='steps'||IOS||INAPP;
  show(`<div class="wrap wel lk"><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><h1>أهلًا وسهلًا!</h1>
@@ -1039,7 +1044,7 @@ function parents(){
  <section class="panel"><b style="font-size:21px">تقدّم ${esc(S0.name||'طفلك')}</b><dl>${ORD.map(i=>{const s=SEC[i],q=pl.filter(x=>x.sec==i);if(!q.length)return'';const n=q.filter(x=>ok.includes(x.id)).length;return`<div><dt>${s.t}</dt><dd>${n?`المستوى ${Math.min(lvl(i),5)}، ${n} صحيحة`:'لم يبدأ بعد'}</dd></div>`}).join('')}</dl></section>
  <section class="panel"><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><p>أكاديمية الدر المنثور لتحفيظ القرآن الكريم والتجويد والآداب الإسلامية، مع معلّم لكل طالب.</p>${bookBtn('احجز حلقة تجريبية')}<p style="text-align:center">واتساب: ${PHONE_NO}</p></section>
  ${APP_URL?`<section class="panel"><b style="font-size:21px">انشر اللعبة</b><p>أرسلها لأصدقائك ومجموعاتك، فيفتحون الرابط ويثبّتونها.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(INVITE)}">أرسل على واتساب</a><button class="btn w" id="cp">انسخ الرسالة والرابط</button>${solo()?'':'<button class="btn w" id="iz">ثبّت اللعبة على هذا الجهاز</button>'}</section>`:''}
- <section class="panel"><p>الاسم محفوظ على هذا الجهاز فقط، وتصلنا أرقام اللعب بدون أسماء.</p><button class="btn w" id="rs">ابدأ من جديد</button></section></div>`);
+ <section class="panel"><p>الاسم محفوظ على هذا الجهاز فقط، وتصلنا أرقام اللعب بدون أسماء.</p><button class="btn w" id="rs">ابدأ من جديد</button></section><p class="dev" dir="ltr" lang="en">Developed by Eng. Mahmoud Mohammed Ibrahim</p></div>`);
  on('#iz',()=>offer(1));on('#cp',async b=>{try{await navigator.clipboard.writeText(INVITE);b.textContent='تم النسخ'}catch{b.textContent=APP_URL}});
  on('#x',home);let s=0;on('#rs',b=>{if(!s++){b.textContent='اضغط مرة أخرى لمسح النتائج';return}S0={name:'',age:'',snd:S0.snd,ok:{},bad:{},day:'',free:S0.free,inst:S0.inst,ins:S0.ins};save();hello()});
 }
