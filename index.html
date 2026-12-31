@@ -82,6 +82,12 @@ fieldset{border:0;margin:0;padding:0}
 .beads{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .beads i{width:17px;height:17px;border-radius:50%;background:#06485c66}
 .beads i.on{background:radial-gradient(circle at 35% 30%,#fff,#ffe9b8 55%,#dba53a)}
+.btn.two{flex-direction:column;gap:0;line-height:1.35}.btn.two small{font-size:16px;font-weight:700}
+.ach{width:100%;margin-top:14px;justify-content:flex-start;padding:6px 16px;min-height:54px}.ach svg{width:36px;height:36px;flex:none}.ach span{font-size:21px;white-space:nowrap}.ach small{flex:1;text-align:end;font-size:15px;font-weight:700;color:#3d6655;line-height:1.3}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.nums .panel{padding:14px 6px;display:grid;justify-items:center;gap:2px;text-align:center}.nums svg{width:44px;height:44px}.nums b{font-size:32px;line-height:1.1;font-weight:800}.nums span{font-size:15px;font-weight:700;line-height:1.3}
+.ctl{display:grid;gap:10px}.ct{display:flex;align-items:center;gap:12px;text-align:start;width:100%;background:linear-gradient(135deg,#17704a,#0a3d26);border:3px solid var(--gold);border-radius:20px;padding:10px 14px;color:#fff;min-height:66px}.ct svg{width:44px;height:44px;flex:none}.ct b{display:block;font-size:19px;color:#ffe08a;font-weight:800}.ct span{font-size:16px;font-weight:600;line-height:1.35;display:block}
+.pr{display:grid;gap:8px}.pr div{display:flex;justify-content:space-between;font-size:18px;font-weight:600;border-bottom:1px solid #12382a1c;padding-bottom:6px}.pr div:last-child{border:0}.pr b{font-weight:800}
+.shells.l2{display:grid;grid-template-columns:repeat(10,minmax(0,19px));justify-content:center;gap:3px}.res.l2{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.res.l2 svg{width:100%;height:auto}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .acts .btn{font-size:19px;padding:6px 8px}
 .acts .full{grid-column:1/-1}
@@ -165,7 +171,7 @@ fieldset{border:0;margin:0;padding:0}
 .sea{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;margin:-4px 0 8px}.sea .tt{width:58px}.sea .fi{width:34px;animation:bob 3s ease-in-out infinite}.sea .fi:nth-child(odd){animation-delay:-1.4s;margin-top:12px}
 .stk{color:#fff;text-align:center;font-size:18px;font-weight:800;margin-bottom:14px}.stk div{display:flex;gap:7px;justify-content:center;margin-top:8px}.stk i{width:27px;height:27px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;font-size:15px;font-style:normal}.stk i.on{background:var(--gold);color:#3a2708}
 .amb{display:inline-block;background:var(--gold);color:#3a2708;border-radius:12px;padding:1px 10px;font-size:15px;font-weight:800;white-space:nowrap}
-.ins .pic1{width:min(100%,250px,33vh);height:auto;aspect-ratio:1;border:0;border-radius:22px;background:#0a86a3}.ins .rw{background:#e3f4ee;border-radius:18px;padding:8px 12px;font-size:17px;font-weight:700}
+.ins .pic1{width:min(100%,250px,33vh);height:auto;aspect-ratio:1;border:0;border-radius:22px;background:#0a86a3}.ins .crt{width:min(100%,calc(62vh*.8));margin:auto;border-radius:14px}.ins .crt img{width:100%;height:100%;border:0;border-radius:0}.ins .rw{background:#e3f4ee;border-radius:18px;padding:8px 12px;font-size:17px;font-weight:700}
 .ins .gift{box-sizing:border-box;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:8px;background:linear-gradient(#4fd0dd,#0a86a3 60%,#06485c);border-radius:22px;padding:26px 10px}.ins .gift .tt{width:120px;flex:none;margin:0}.ins .gift .tt+.tt{width:80px}.ins .gift .fi{width:92px;flex:none}
 .cert{border:6px solid var(--gold);outline:3px solid var(--green);outline-offset:-14px;padding:26px 24px!important}
 .cert .logo{width:84px;height:84px;border-width:0;border-radius:22px;box-shadow:none}
@@ -941,6 +947,7 @@ function hello(){
 const COL=['#bfe8d4','#bfe0f5','#ffdfae','#ffd0d0','#e2d4fb','#c6d6fb'];
 // غير المحلول أولًا بترتيب عشوائي، فكل طفل تظهر له أسئلة وترتيب مختلف
 const draw=(l,n=10)=>{const ok=okOf();return mix([...mix(l.filter(q=>!ok.includes(q.id))),...mix(l.filter(q=>ok.includes(q.id)))].slice(0,n))};
+const TRIP=()=>S0.age=='1'?10:20,NEED=t=>t>10?Math.ceil(t*.8):7; // عدد أسئلة التحدي، والمطلوب للشهادة
 const SEC_T=()=>({4:20,5:15})[S0.age]||0;
 const box=k=>{const o=S0[k]||(S0[k]={});return o[S0.age]||(o[S0.age]={})};
 const lvl=i=>box('lv')[i]||1; // من 1 إلى 5، و6 = أتقن التصنيف
@@ -974,15 +981,15 @@ const sea=()=>{const n=SH().n;return n?`<div class="sea" role="img" aria-label="
 const brag=(n,t)=>`${n==t?`جبت ${n} من ${t} في بنك المعلومات! حد يقدر يعملها زيي؟ 😎`:n/t>=.7?`أنا جبت ${n} من ${t} في بنك المعلومات! تقدر تغلبني؟ 😄`:'جرّبت أسئلة بنك المعلومات وطلعت مش سهلة! وريني هتجيب كام 💪'}\n${APP_URL}`;
 // صورة النتيجة أو الشهادة: تُرسم على الجهاز ولا تُرفع إلى أي مكان
 const pic=src=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=src});
-async function card(n,t,cert,full){
+async function card(n,t,cert,full,cd={}){
  const W=1080,c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=W;
  const F=getComputedStyle(document.body).fontFamily;await document.fonts.ready;
  const tx=(m,y,z,col,w=800)=>{x.fillStyle=col;x.textAlign='center';x.direction='rtl';do x.font=`${w} ${z}px ${F}`;while(x.measureText(m).width>W-170&&(z-=3)>24);x.fillText(m,W/2,y)};
  const lg=await pic(LOGO),box=(y,z)=>{x.save();x.beginPath();x.roundRect?x.roundRect(W/2-z/2,y,z,z,z*.22):x.rect(W/2-z/2,y,z,z);x.fillStyle='#0C4127';x.fill();x.clip();x.drawImage(lg,W/2-z/2,y,z,z);x.restore();x.lineWidth=9;x.strokeStyle='#f2b632';x.beginPath();x.roundRect?x.roundRect(W/2-z/2,y,z,z,z*.22):x.rect(W/2-z/2,y,z,z);x.stroke()};
- const nm0=S0.name||'بطل اللؤلؤ',nm=nm0+(SH().n>4?' - سفير الخير':'');
+ const nm0=cd.nm||S0.name||'بطل اللؤلؤ',nm=nm0+(SH().n>4?' - سفير الخير':'');
  if(cert){
   const H=c.height=1350,au=(x0,y0,x1,y1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);[[0,'#a9741a'],[.2,'#f3cf74'],[.42,'#fff2bd'],[.6,'#e2ad3f'],[.82,'#b67d1d'],[1,'#f3cf74']].forEach(a=>g.addColorStop(...a));return g},gold=au(0,0,W,H);
-  await document.fonts.load('700 90px Naskh','شهادة تفوق '+nm);
+  await document.fonts.load('700 90px Naskh','شهادة تقدير إتقان '+nm);
   const rq=(m,y,z,col)=>{x.textAlign='center';x.direction='rtl';do x.font=`700 ${z}px Naskh,${F}`;while(x.measureText(m).width>W-250&&(z-=4)>40);x.save();x.shadowColor='#00000088';x.shadowOffsetY=5;x.shadowBlur=9;x.fillStyle=col;x.fillText(m,W/2,y);x.restore()};
   const bg=x.createRadialGradient(W/2,520,60,W/2,640,980);bg.addColorStop(0,'#17704a');bg.addColorStop(.55,'#0c4a2e');bg.addColorStop(1,'#052617');x.fillStyle=bg;x.fillRect(0,0,W,H);
   // زخرفة هادئة من دوائر متداخلة
@@ -995,7 +1002,7 @@ async function card(n,t,cert,full){
   // الشعار داخل حلقة ذهبية
   x.fillStyle=gold;x.beginPath();x.arc(W/2,206,112,0,7);x.fill();x.fillStyle='#0C4127';x.beginPath();x.arc(W/2,206,102,0,7);x.fill();x.save();x.beginPath();x.arc(W/2,206,96,0,7);x.clip();x.drawImage(lg,W/2-100,106,200,200);x.restore();
   tx('أكاديمية الدر المنثور',368,40,'#f7e3ac',700);
-  rq('شهادة تفوق',548,144,au(300,430,780,570));
+  rq(full?'شهادة إتقان':'شهادة تقدير',548,144,au(300,430,780,570));
   // فاصل
   const ln=y=>{x.strokeStyle=au(250,0,830,0);x.lineWidth=3;x.beginPath();x.moveTo(250,y);x.lineTo(486,y);x.moveTo(594,y);x.lineTo(830,y);x.stroke();x.fillStyle=gold;leaf(W/2-6,y,Math.PI,42,11);leaf(W/2+6,y,0,42,11);x.beginPath();x.arc(W/2,y,7,0,7);x.fill()};
   ln(622);tx('تُمنح بكل فخر إلى',688,38,'#dcefe4',600);rq(nm0,834,132,'#fff8e4');
@@ -1005,7 +1012,7 @@ async function card(n,t,cert,full){
   const sy=1118;x.fillStyle=gold;[-1,1].forEach(s=>{for(let k=0;k<7;k++){const a=Math.PI/2+s*(.42+k*.33),rx=W/2+Math.cos(a)*112,ry=sy+Math.sin(a)*96;leaf(rx,ry,a+s*1.15,50,13);leaf(rx,ry,a+s*2.05,38,10)}});
   x.beginPath();x.arc(W/2,sy,84,0,7);x.fillStyle=au(W/2-84,sy-84,W/2+84,sy+84);x.fill();x.beginPath();x.arc(W/2,sy,70,0,7);x.strokeStyle='#7d5210';x.lineWidth=3;x.stroke();
   x.fillStyle='#4a2f06';x.textAlign='center';if(full){x.font=`800 40px ${F}`;x.fillText('متقن',W/2,sy+14)}else{x.font=`800 50px ${F}`;x.fillText(n,W/2,sy-2);x.font=`800 28px ${F}`;x.fillText('من '+t,W/2,sy+38)}
-  x.direction='rtl';x.font=`600 32px ${F}`;x.fillStyle='#dcefe4';x.fillText(new Date().toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long'}),W/2+292,sy-2);x.fillText(String(new Date().getFullYear()),W/2+292,sy+38);x.fillText('تطبيق',W/2-292,sy-2);x.fillText('بنك المعلومات',W/2-292,sy+38);
+  x.direction='rtl';x.font=`600 32px ${F}`;x.fillStyle='#dcefe4';if(cd.d){const D=new Date(cd.d);x.fillText(D.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long'}),W/2+292,sy-2);x.fillText(String(D.getFullYear()),W/2+292,sy+38)}x.fillText('تطبيق',W/2-292,sy-2);x.fillText('بنك المعلومات',W/2-292,sy+38);
   tx('للتواصل واتساب: ⁦+20 10 3147 4232⁩',1246,32,'#f7e3ac',700);
  }else{
   const g=x.createLinearGradient(0,0,0,W);g.addColorStop(0,'#4fd0dd');g.addColorStop(.55,'#0a86a3');g.addColorStop(1,'#06485c');x.fillStyle=g;x.fillRect(0,0,W,W);
@@ -1039,19 +1046,46 @@ function invite(f,n,t){
  d.querySelector('#gs').onclick=e=>share(f,brag(n,t),e.currentTarget);
  d.querySelector('#ln').onclick=()=>{fx('tap');h.no=(h.no||0)+1;if(h.no>2){h.no=0;h.til=Date.now()+7*864e5}save();shut()};
 }
+/* ===== إنجازاتي: كلها محفوظة على جهاز الطالب ===== */
+const CUP=svg(48,48,P('M10 10Q2 10 4 20Q7 29 16 28M38 10Q46 10 44 20Q41 29 32 28','none','stroke="#d99a1f" stroke-width="4" stroke-linecap="round"')+P('M12 6H36V20Q36 34 24 34Q12 34 12 20Z','#f2b632')+P('M17 9H22V29Q17 26 17 18Z','#ffe9a8')+R(21,33,6,6,'#d99a1f')+R(14,38,20,6,'#7a4319',2));
+const MEDAL=svg(48,48,P('M15 26L10 46L18 42L23 47L26 28ZM33 26L38 46L30 42L25 47L22 28Z','#2fae7a')+C(24,19,17,'#d99a1f')+C(24,19,13,'#ffe08a')+L('M17 19L22 24L31 14','#7d5210',4));
+const PEARL=svg(48,48,C(24,24,20,'#fff1cc')+C(24,24,20,'none','stroke="#e2ad3f" stroke-width="2"')+C(17,17,6,'#fff'));
+const CAL=svg(48,48,R(5,9,38,34,'#fff',7,'stroke="#b9cfc5" stroke-width="2"')+P('M5 19V15Q5 9 12 9H36Q43 9 43 15V19Z','#ff7a59')+L('M14 5V13M34 5V13','#5d6b78',4)+L('M15 31L22 37L34 25','#1c8a57',5));
+const certN=n=>!n?'':n==1?'شهادة واحدة':n==2?'شهادتان':n%100>2&&n%100<11?n+' شهادات':n+' شهادة';
+// شهادات الإتقان القديمة تُستنتج من المستويات لأنها لم تكن تُحفظ
+const certs=()=>{const l=box('certs').l||[];return[...ORD.filter(i=>lvl(i)>5&&!l.some(c=>c.s===i)).map(i=>({s:i,n:10,t:10})),...l]};
+const whyOf=c=>c.s>=0?`لإتقان تصنيف «${SEC[c.s].t}»`:`للإجابة عن ${c.n} من ${c.t} ${c.t>10?'سؤالًا':'أسئلة'} في التحدي`;
+const keepCert=c=>{const b=box('certs');b.l=[...(b.l||[]),c].slice(-100);save()};
+const dm=d=>new Date(d).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+function medals(){
+ const pl=pool(),n=score(pl),cs=certs(),k=S0.stk,dy=k&&k.n&&k.d>=dayNo()-1?k.n:0;
+ show(`<div class="wrap par"><div class="bar"><button class="ic" id="x" aria-label="العودة إلى التصنيفات">${ic('x')}</button><h1 style="color:#fff">إنجازاتي</h1></div>
+ <div class="nums"><div class="panel">${CUP}<b>${cs.length}</b><span>${cs.length==1||cs.length>10||!cs.length?'شهادة':cs.length==2?'شهادتان':'شهادات'}</span></div><div class="panel">${PEARL}<b>${n}</b><span>${n>2&&n%100>2&&n%100<11?'لآلئ':n==2?'لؤلؤتان':'لؤلؤة'}</span></div><div class="panel">${CAL}<b>${dy}</b><span>${dy>2&&dy<11?'أيام متتالية':dy==2?'يومان متتاليان':'يوم متتالٍ'}</span></div></div>
+ <section class="panel"><b style="font-size:22px">شهاداتي</b>${cs.length?`<div class="ctl">${cs.map((c,i)=>[c,i]).reverse().map(([c,i])=>`<button class="ct" data-i="${i}">${MEDAL}<div><b>${c.s>=0?'شهادة إتقان':'شهادة تقدير'}</b><span>${whyOf(c)}${c.d?'<br>'+dm(c.d):''}</span></div></button>`).join('')}</div>`:`<p>شهادتك الأولى في انتظارك! أجب ${NEED(TRIP())} من ${TRIP()} في التحدي لتحصل عليها.</p><button class="btn" id="go1">ابدأ التحدي</button>`}</section>
+ <section class="panel"><b style="font-size:22px">لآلئي</b><div class="pr">${ORD.map(i=>{const q=pl.filter(x=>x.sec==i);return q.length?`<div><span>${SEC[i].t}</span><b>${score(q)}</b></div>`:''}).join('')}</div></section></div>`);
+ on('#x',home);on('#go1',()=>{fx('tap');play(draw(pl,TRIP()),'trip')});
+ on('.ct',b=>{fx('tap');viewCert(cs[+b.dataset.i])});
+}
+function viewCert(c){
+ const f=card(c.n,c.t,whyOf(c),c.s>=0,c);
+ const d=dlg('الشهادة',`<div class="crt"><img alt="${c.s>=0?'شهادة إتقان':'شهادة تقدير'} ${whyOf(c)}"></div><button class="btn" id="gs">شارك شهادتك</button><button class="btn w" id="ln">إغلاق</button>`);
+ f.then(x=>{const u=URL.createObjectURL(x),i=d.querySelector('img');i.onload=()=>URL.revokeObjectURL(u);i.src=u}).catch(shut);
+ d.querySelector('#gs').onclick=e=>share(f,brag(c.n,c.t),e.currentTarget);d.querySelector('#ln').onclick=()=>{fx('tap');shut()};
+}
 function home(){
  const pl=pool(),n=score(pl),bad=pl.filter(q=>badOf().includes(q.id)),today=new Date().toDateString();
  show(`<div class="wrap">${top()}
  <div class="hero">${TT(n?'happy':'')}<div><b>${n?'معك '+pearls(n):'هيا نجمع اللآلئ'}</b>${amb()}</div></div>
  ${sea()}${streak()}
- <button class="btn" id="trip">ابدأ تحدي 10 أسئلة</button>
+ <button class="btn two" id="trip"><span>ابدأ تحدي ${TRIP()>10?'الـ20 سؤالًا':'الـ10 أسئلة'}</span><small>واحصل على شهادة تقدير</small></button>
+ <button class="btn w ach" id="ach">${CUP}<span>إنجازاتي</span><small>${[certN(certs().length),n?pearls(n):''].filter(Boolean).join('، ')||'شهادتك الأولى في انتظارك'}</small></button>
  <div class="pick"><h2>اختر التصنيف</h2>${sndBtn()}<button class="ic" id="par" aria-label="صفحة الأهل">${ic('par')}</button><button class="ic" id="back" aria-label="تغيير الاسم أو العمر">${ic('pen')}</button></div>
  <div class="cats">${ORD.map(i=>{const x=SEC[i],v=lvl(i);return pl.some(q=>q.sec==i)?`<button class="cat" data-s="${i}" style="--c:${COL[i]}">${svg(180,142,P('M12 98Q90 70 168 98V142H12Z','#ffffff66')+G('translate(-9 14) scale(1.1)',x.s))}<div><strong>${x.t}</strong><span>${v>5?'أتقنته، ما شاء الله!':'المستوى '+v}</span><div class="lv">${[1,2,3,4,5].map(k=>`<i class="${k<=v?'on':''}"></i>`).join('')}</div></div></button>`:''}).join('')}</div>
  <div class="acts"><button class="btn w" id="day" ${S0.day==today?'disabled':''}>${S0.day==today?'سؤال اليوم: تم':'سؤال اليوم'}</button><button class="btn w" id="rev" ${bad.length?'':'disabled'}>راجع أخطاءك</button></div>
  <section class="ad"><img src="${LOGO}" alt=""><div><b>احفظ القرآن مع معلّم خاص بك</b><p>أكاديمية الدر المنثور</p></div>${bookBtn('احجز حلقة تجريبية')}</section></div>`);
- bindSnd();on('#back',()=>{fx('tap');hello()});on('#par',()=>{fx('tap');parents()});
+ bindSnd();on('#back',()=>{fx('tap');hello()});on('#par',()=>{fx('tap');parents()});on('#ach',()=>{fx('tap');medals()});
  on('.cat',b=>{fx('tap');play(round(pl.filter(q=>q.sec==b.dataset.s)),'sec',+b.dataset.s)});
- on('#trip',()=>{fx('tap');play(draw(pl),'trip')});
+ on('#trip',()=>{fx('tap');play(draw(pl,TRIP()),'trip')});
  on('#rev',()=>{fx('tap');play(mix(bad).slice(0,10),'rev')});
  offer();
  on('#day',()=>{fx('tap');S0.day=today;save();play(draw(pl,1),'day')});
@@ -1064,7 +1098,7 @@ function play(list,mode,sec){
   if(S0.age=='1'&&idx.length>2)idx=[q.c,idx.filter(k=>k!=q.c)[Math.random()*2|0]];
   if(q.id!=17)idx=mix(idx);
   const big=q.o.every(o=>o.length<4);
-  show(`<div class="wrap q">${top()}<div class="bar"><button class="ic" id="x" aria-label="العودة إلى التصنيفات">${ic('x')}</button><div class="shells" role="img" aria-label="السؤال ${i+1} من ${list.length}">${list.map((_,k)=>shell(res[k]===undefined?'':res[k]?'ok':'no')).join('')}</div>${sndBtn()}</div>
+  show(`<div class="wrap q">${top()}<div class="bar"><button class="ic" id="x" aria-label="العودة إلى التصنيفات">${ic('x')}</button><div class="shells ${list.length>10?'l2':''}" role="img" aria-label="السؤال ${i+1} من ${list.length}">${list.map((_,k)=>shell(res[k]===undefined?'':res[k]?'ok':'no')).join('')}</div>${sndBtn()}</div>
   ${SEC_T()?`<div class="time" role="img" aria-label="${SEC_T()} ثانية للإجابة"><i style="animation-duration:${SEC_T()}s"></i></div>`:''}
   <section class="panel card">${artOf(q)}<div class="ask"><h2${q.q.length>54?' style="font-size:19px"':q.q.length>44?' style="font-size:21px"':''}>${q.q}</h2>${canSay()?`<button class="ic" id="say" aria-label="اسمع السؤال">${ic('snd')}</button>`:''}</div></section>
   <div class="opts ${q.pic?'pic':''}" style="--n:${idx.length}">${idx.map(k=>`<button class="o ${big&&!q.pic?'big':''}" data-k="${k}">${q.pic?svg(120,100,A[q.pic[k]]):''}${q.o[k]}</button>`).join('')}</div></div>`);
@@ -1113,13 +1147,14 @@ function end(res,mode,sec,list){
  const n=res.filter(Boolean).length,t=res.length,pl=pool(),tot=score(pl);played();
  let up=0;const need=Math.ceil(t*.8);
  if(mode=='sec'&&t>4&&n>=need&&lvl(sec)<6){up=box('lv')[sec]=lvl(sec)+1;save()}
- const cert=up==6||mode=='trip'&&n>=7;
- const why=up==6?'لإتقان تصنيف «'+SEC[sec].t+'»':`لجمع ${n} من ${t} لآلئ في تحدي الأسئلة`,img=t>1?card(n,t):0,crt=cert?card(n,t,why,up==6):0;
+ const cert=up==6||mode=='trip'&&n>=NEED(t);
+ const cd=cert&&{n,t,d:Date.now(),nm:S0.name,...(up==6?{s:sec}:{})},why=cert?whyOf(cd):'',ctt=up==6?'شهادة إتقان':'شهادة تقدير';if(cert)keepCert(cd);const img=t>1?card(n,t):0,crt=cert?card(n,t,why,up==6,cd):0;
   fx(up||n>=t/2?'win':'ok');
  show(`<div class="wrap end"><div style="width:150px;margin:auto;margin-block:0">${TT(n?'happy':'')}</div>
- ${cert?`<div class="crt"><img alt="شهادة تفوق من أكاديمية الدر المنثور إلى ${esc(S0.name||'بطل اللؤلؤ')} ${why}" hidden></div><section class="panel cert" hidden><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><b>أكاديمية الدر المنثور</b><h1>شهادة تفوق</h1><p>تُمنح إلى</p><div class="nm">${esc(S0.name||'بطل اللؤلؤ')}</div>${amb()}<p>${why}</p><p>${new Date().toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}</p><p style="font-weight:800;color:#0C4127">واتساب: ${PHONE_NO}</p></section>`
- :`<section class="panel"><h1>${n==t?'ما شاء الله'+ya()+'، كلها صحيحة!':n>=t/2?'أحسنت'+ya()+'!':'بداية طيبة'+ya()+'، والمرة القادمة أفضل'}</h1><p style="font-size:26px;font-weight:800">أجبت ${n} من ${t}</p><div class="res">${res.map(x=>shell(x?'ok':'no')).join('')}</div></section>`}
+ ${cert?`<div class="crt"><img alt="${ctt} من أكاديمية الدر المنثور إلى ${esc(S0.name||'بطل اللؤلؤ')} ${why}" hidden></div><section class="panel cert" hidden><img class="logo" src="${LOGO}" alt="لوجو أكاديمية الدر المنثور"><b>أكاديمية الدر المنثور</b><h1>${ctt}</h1><p>تُمنح إلى</p><div class="nm">${esc(S0.name||'بطل اللؤلؤ')}</div>${amb()}<p>${why}</p><p>${new Date().toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}</p><p style="font-weight:800;color:#0C4127">واتساب: ${PHONE_NO}</p></section>`
+ :`<section class="panel"><h1>${n==t?'ما شاء الله'+ya()+'، كلها صحيحة!':n>=t/2?'أحسنت'+ya()+'!':'بداية طيبة'+ya()+'، والمرة القادمة أفضل'}</h1><p style="font-size:26px;font-weight:800">أجبت ${n} من ${t}</p><div class="res ${t>10?'l2':''}">${res.map(x=>shell(x?'ok':'no')).join('')}</div></section>`}
  ${mode=='sec'&&up<6?`<section class="panel" ${up?'style="background:#ffe9b0"':''}><b style="font-size:23px">${up?`مبارك! انتقلت إلى المستوى ${up}`:lvl(sec)>5?'أنت متقن لهذا التصنيف':`أجب ${need} من ${t} لتنتقل إلى المستوى ${lvl(sec)+1}`}</b></section>`:''}
+ ${mode=='trip'&&!cert?`<section class="panel" style="background:#ffe9b0"><b style="font-size:21px">${n>=NEED(t)*.75?`اقتربت! باقي لك ${(k=>k==1?'إجابة واحدة':k==2?'إجابتان':k+' إجابات')(NEED(t)-n)} على شهادة التقدير`:`أجب ${NEED(t)} من ${t} لتحصل على شهادة تقدير`}</b></section>`:''}
  ${mode=='sec'&&up<6?'':`<section class="panel"><b style="font-size:22px">مجموع ما معك: ${pearls(tot)}</b></section>`}
  <button class="btn" id="m">${mode=='sec'?'اختر تصنيفًا آخر':'إلى التصنيفات'}</button>${mode=='sec'?'<button class="btn g" id="ag">جولة جديدة في نفس التصنيف</button>':''}${t>1?`<button class="btn w" id="shr">${cert?'شارك شهادتك':'تحدَّ صاحبك'}</button>`:''}${bookBtn('احجز حلقة تجريبية')}</div>`);
  on('#m',()=>{fx('tap');home()});on('#ag',()=>{fx('tap');play(round(pl.filter(q=>q.sec==sec)),'sec',sec)});if(n>=t/2)conf(cert?60:36);
